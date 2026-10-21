@@ -10,6 +10,7 @@ Put keys in `.env` (gitignored), not in chat.
 - [x] Edge functions deployed (`checkout`, `stripe-webhook`, `newsletter`, `publish`) with `SITE_URL`, `ALLOWED_ORIGINS`, `EMAIL_FROM` set.
 - [x] Auth: sign-ups off, 8-character passwords, site URL and `/admin/` redirect URLs.
 - [x] GitHub secrets for the nightly backup and daily keep-alive; both run green.
+- [x] New-order and newsletter alerts go to `info@beadedbychar.com.au, charleelowe05@gmail.com` (settings table; Charlee can edit under Settings).
 - [x] SendGrid: domain verified, key set as a function secret, password-reset emails sent via SendGrid SMTP.
 
 ## Ben
@@ -24,7 +25,7 @@ Put keys in `.env` (gitignored), not in chat.
 - Supabase secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RENDER_DEPLOY_HOOK` (`SENDGRID_API_KEY` done); fix `SITE_URL` / `ALLOWED_ORIGINS` / auth redirect URLs if Render's URL isn't `beaded-by-char.onrender.com`.
 - Create the Stripe webhook → `https://bisyuxxbysvjvnbhfddq.supabase.co/functions/v1/stripe-webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `charge.refunded`.
 - ~~Supabase Auth SMTP via SendGrid~~ done 2026-10-21 (`supabase/config.toml`, pushed with `.env` loaded).
-- ~~Charlee's login~~ done 2026-10-21: `charleelowe18@gmail.com`, password chosen by Ben, kept in `discovery/charlee-admin-login.txt` (local only). Nothing was emailed to her.
+- ~~Charlee's login~~ done 2026-10-21: `charleelowe05@gmail.com` (corrected from an earlier wrong address), password chosen by Ben, kept in `discovery/charlee-admin-login.txt` (local only). Nothing was emailed to her.
 - Test on the `onrender.com` URL with Stripe's test card `4242 4242 4242 4242`: order lands in the admin, both emails arrive, stock drops, refund shows.
 
 ## Waiting on Charlee
