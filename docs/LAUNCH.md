@@ -24,7 +24,7 @@ Put keys in `.env` (gitignored), not in chat.
 - Supabase secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RENDER_DEPLOY_HOOK` (`SENDGRID_API_KEY` done); fix `SITE_URL` / `ALLOWED_ORIGINS` / auth redirect URLs if Render's URL isn't `beaded-by-char.onrender.com`.
 - Create the Stripe webhook → `https://bisyuxxbysvjvnbhfddq.supabase.co/functions/v1/stripe-webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `charge.refunded`.
 - ~~Supabase Auth SMTP via SendGrid~~ done 2026-10-21 (`supabase/config.toml`, pushed with `.env` loaded).
-- ~~Charlee's login~~ done 2026-10-21: `charleelowe18@gmail.com`. The temporary password is in `discovery/charlee-admin-login.txt` (local only). Nothing was emailed to her.
+- ~~Charlee's login~~ done 2026-10-21: `charleelowe18@gmail.com`, password chosen by Ben, kept in `discovery/charlee-admin-login.txt` (local only). Nothing was emailed to her.
 - Test on the `onrender.com` URL with Stripe's test card `4242 4242 4242 4242`: order lands in the admin, both emails arrive, stock drops, refund shows.
 
 ## Waiting on Charlee
