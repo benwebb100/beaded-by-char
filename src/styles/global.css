@@ -16,6 +16,8 @@
 body.fonts-b { --f-head: 'Montserrat', sans-serif; --f-body: 'Lato', sans-serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Scripts show and hide things with the hidden attribute; a component's own display rule must never override it. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--off); color: var(--ink); font-family: var(--f-body); }
 img { max-width: 100%; display: block; }

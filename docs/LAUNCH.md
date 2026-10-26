@@ -10,6 +10,7 @@ Put keys in `.env` (gitignored), not in chat.
 - [x] Edge functions deployed (`checkout`, `stripe-webhook`, `newsletter`, `publish`) with `SITE_URL`, `ALLOWED_ORIGINS`, `EMAIL_FROM` set.
 - [x] Auth: sign-ups off, 8-character passwords, site URL and `/admin/` redirect URLs.
 - [x] GitHub secrets for the nightly backup and daily keep-alive; both run green.
+- [ ] ⚠️ TEMPORARY (2026-10-27): alerts point at Ben's email for the test order. Switch back to `info@beadedbychar.com.au, charleelowe05@gmail.com` afterwards.
 - [x] New-order and newsletter alerts go to `info@beadedbychar.com.au, charleelowe05@gmail.com` (settings table; Charlee can edit under Settings).
 - [x] Stripe **test mode**: key in `.env` and function secrets; webhook `we_1UUwKF…` (test) for the 4 events; checkout → Stripe → webhook verified end to end (order #1002 expired → cancelled), 2026-10-27.
 - [x] SendGrid: domain verified, key set as a function secret, password-reset emails sent via SendGrid SMTP.

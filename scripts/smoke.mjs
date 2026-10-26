@@ -44,6 +44,7 @@ step('simple product adds to cart; header count updates');
 // Cart page.
 await page.goto(base + '/cart');
 assert.equal(await page.locator('.line').count(), 2);
+assert.equal(await page.locator('[data-empty]').isVisible(), false, 'empty-cart message hidden when the cart has items');
 assert.equal(await page.locator('[data-subtotal]').textContent(), 'AU$54.95');
 await page.locator('.line').first().locator('[data-minus]').click();
 assert.equal(await page.locator('[data-subtotal]').textContent(), 'AU$33.95');
@@ -61,6 +62,7 @@ step('checkout button reaches the placeholder page');
 await page.goto(base + '/thank-you?session_id=test');
 await page.goto(base + '/cart');
 assert.equal(await page.locator('.line').count(), 0);
+assert.equal(await page.locator('[data-empty]').isVisible(), true, 'empty-cart message shown when the cart is empty');
 step('thank-you page clears the cart');
 
 // Every page in the sitemap of links resolves.
