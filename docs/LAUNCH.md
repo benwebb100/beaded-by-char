@@ -13,6 +13,7 @@ Put keys in `.env` (gitignored), not in chat.
 - [x] New-order and newsletter alerts go to `info@beadedbychar.com.au, charleelowe05@gmail.com` (settings table; Charlee can edit under Settings).
 - [x] Stripe **test mode**: key in `.env` and function secrets; webhook `we_1UUwKF…` (test) for the 4 events; checkout → Stripe → webhook verified end to end (order #1002 expired → cancelled), 2026-10-27.
 - [x] Test purchase #1004 (4242 card) 2026-10-27: paid A$30.00, stock 5 → 4, webhook delivered, customer saved, alert email sent. Refund in Stripe → order Refunded via webhook ✓. Test stock restored.
+- [x] Stripe **live mode** 2026-10-27: live key in `.env` (`STRIPE_LIVE_SECRET_KEY`) and function secrets; live webhook `we_1UUx00…`; test webhook paused; `SITE_URL=https://beadedbychar.com.au`. Live checkout → expire → webhook verified (no charge).
 - [x] SendGrid: domain verified, key set as a function secret, password-reset emails sent via SendGrid SMTP.
 
 ## Ben
@@ -42,7 +43,7 @@ Put keys in `.env` (gitignored), not in chat.
 ## Cutover day
 0. ✅ Done 2026-10-27: re-pulled GHL (no new orders or stock changes since 20 Oct; 1 more fulfilled, 1 new contact), deleted test orders #1001–#1004 and the example contact, re-imported orders and contacts with `--only=orders,order_items,contacts`. Deploy hook connected. Originally planned as: right before switching, GHL kept selling since the 2026-10-20 import, so stock and orders have moved. Re-pull (`scripts/ghl-pull.sh`, `scripts/ghl-catalog.sh`, `scripts/ghl-orders.sh`), rebuild the catalogue (`scripts/build-catalog.mjs`), re-import with `--force` (overwrites products, prices and stock; adds new GHL orders), and delete the test orders (#1002–#1004 and any later tests) and the `example@example.com` contact.
 1. Day before: lower TTL on the `www` CNAME and the bare-domain A record in Squarespace.
-2. Stripe: swap to the **live** secret key and add a live-mode webhook; set `SITE_URL=https://beadedbychar.com.au`.
+2. ✅ Stripe live key, live webhook and `SITE_URL` done 2026-10-27.
 3. Render: add custom domains `beadedbychar.com.au` and `www.beadedbychar.com.au`; remove `PUBLIC_NOINDEX`.
 4. Squarespace DNS: point `www` and the bare domain at Render as Render instructs. **Leave MX and Google TXT records alone.**
 5. Unpublish the GHL website / turn off its checkout.
