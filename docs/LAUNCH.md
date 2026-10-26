@@ -40,7 +40,11 @@ Put keys in `.env` (gitignored), not in chat.
 - Stripe's own receipt emails: turn off (Stripe → Settings → Customer emails → Successful payments) so customers get one confirmation, not two?
 - SendGrid has no free plan any more (60-day trial, then Essentials from US$19.95/mo). It costs nothing extra only if your account is already paid for another business. If it isn't, Resend's free tier (3,000 emails/month) also works: set `RESEND_API_KEY` instead and the functions use it.
 
-## Cutover day
+## Cutover day: LIVE 2026-10-27
+DNS switched (A @ → 216.24.57.1, CNAME www → beaded-by-char.onrender.com), HTTPS valid, www and http redirect to https://beadedbychar.com.au, noindex removed, old product and collection URLs work, MX/Google/SendGrid records intact, checkout and newsletter CORS OK, admin on the real project. `/home` and `/home522598` redirect via `astro.config.mjs` (needs push).
+
+Still to do: one real purchase and refund; hand over to Charlee; check GHL for straggler orders over the next day or two (`ghl-*.sh` then `import-ghl.mjs --only=orders,order_items,contacts`); then the two-weeks-later steps below.
+
 0. ✅ Done 2026-10-27: re-pulled GHL (no new orders or stock changes since 20 Oct; 1 more fulfilled, 1 new contact), deleted test orders #1001–#1004 and the example contact, re-imported orders and contacts with `--only=orders,order_items,contacts`. Deploy hook connected. Originally planned as: right before switching, GHL kept selling since the 2026-10-20 import, so stock and orders have moved. Re-pull (`scripts/ghl-pull.sh`, `scripts/ghl-catalog.sh`, `scripts/ghl-orders.sh`), rebuild the catalogue (`scripts/build-catalog.mjs`), re-import with `--force` (overwrites products, prices and stock; adds new GHL orders), and delete the test orders (#1002–#1004 and any later tests) and the `example@example.com` contact.
 1. Day before: lower TTL on the `www` CNAME and the bare-domain A record in Squarespace.
 2. ✅ Stripe live key, live webhook and `SITE_URL` done 2026-10-27.
