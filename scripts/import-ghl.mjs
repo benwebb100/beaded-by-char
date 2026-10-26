@@ -1,10 +1,13 @@
 // One-off: copy the catalogue, past orders and contacts from the GHL pull into Supabase.
 // Safe to re-run: rows are upserted by id. Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.
-// usage: node --env-file=.env scripts/import-ghl.mjs [--dry-run]
+// usage: node --env-file=.env scripts/import-ghl.mjs [--dry-run] [--only=orders,order_items,contacts]
+// --only limits the import to those tables, e.g. to catch up on GHL orders without touching the catalogue.
 import { buildRows } from './lib/ghl-rows.mjs';
 import { headers } from './lib/supabase-rest.mjs';
 
 const dry = process.argv.includes('--dry-run');
+const only = (process.argv.find(a => a.startsWith('--only='))?.slice(7) ?? '').split(',').filter(Boolean);
+const want = table => !only.length || only.includes(table);
 const rows = await buildRows();
 for (const [k, v] of Object.entries(rows)) console.log(`${k.padEnd(20)} ${v.length}`);
 if (dry) process.exit(0);
@@ -19,6 +22,7 @@ const existing = await check.json();
 if (existing.length && !process.argv.includes('--force')) throw new Error('The shop already has website orders. Re-importing would overwrite catalogue edits; pass --force if you really mean it.');
 
 async function upsert(table, data, onConflict = 'id') {
+  if (!want(table)) return;
   for (let i = 0; i < data.length; i += 200) {
     const res = await fetch(`${url}/rest/v1/${table}?on_conflict=${onConflict}`, {
       method: 'POST',
