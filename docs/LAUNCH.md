@@ -12,7 +12,7 @@ Put keys in `.env` (gitignored), not in chat.
 - [x] GitHub secrets for the nightly backup and daily keep-alive; both run green.
 - [x] New-order and newsletter alerts go to `info@beadedbychar.com.au, charleelowe05@gmail.com` (settings table; Charlee can edit under Settings).
 - [x] Stripe **test mode**: key in `.env` and function secrets; webhook `we_1UUwKF…` (test) for the 4 events; checkout → Stripe → webhook verified end to end (order #1002 expired → cancelled), 2026-10-27.
-- [x] Test purchase #1004 (4242 card) 2026-10-27: paid A$30.00, stock 5 → 4, webhook delivered, customer saved, alert email sent. Refund check still to do.
+- [x] Test purchase #1004 (4242 card) 2026-10-27: paid A$30.00, stock 5 → 4, webhook delivered, customer saved, alert email sent. Refund in Stripe → order Refunded via webhook ✓. Test stock restored.
 - [x] SendGrid: domain verified, key set as a function secret, password-reset emails sent via SendGrid SMTP.
 
 ## Ben
@@ -40,6 +40,7 @@ Put keys in `.env` (gitignored), not in chat.
 - SendGrid has no free plan any more (60-day trial, then Essentials from US$19.95/mo). It costs nothing extra only if your account is already paid for another business. If it isn't, Resend's free tier (3,000 emails/month) also works: set `RESEND_API_KEY` instead and the functions use it.
 
 ## Cutover day
+0. Right before switching: GHL kept selling since the 2026-10-20 import, so stock and orders have moved. Re-pull (`scripts/ghl-pull.sh`, `scripts/ghl-catalog.sh`, `scripts/ghl-orders.sh`), rebuild the catalogue (`scripts/build-catalog.mjs`), re-import with `--force` (overwrites products, prices and stock; adds new GHL orders), and delete the test orders (#1002–#1004 and any later tests) and the `example@example.com` contact.
 1. Day before: lower TTL on the `www` CNAME and the bare-domain A record in Squarespace.
 2. Stripe: swap to the **live** secret key and add a live-mode webhook; set `SITE_URL=https://beadedbychar.com.au`.
 3. Render: add custom domains `beadedbychar.com.au` and `www.beadedbychar.com.au`; remove `PUBLIC_NOINDEX`.
