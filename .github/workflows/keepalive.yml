@@ -1,4 +1,6 @@
 # Supabase pauses free projects after a week without requests. One small read a day prevents that.
+# GitHub also turns off scheduled workflows after 60 days without commits. Re-enabling them through
+# the API resets that clock, so the nightly backup and this ping keep running when nobody pushes.
 name: keepalive
 on:
   schedule:
@@ -16,3 +18,15 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+  workflows:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: |
+          for wf in backup.yml keepalive.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/enable"
+            echo "$wf kept enabled"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
